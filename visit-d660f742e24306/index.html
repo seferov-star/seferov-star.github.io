@@ -7,8 +7,8 @@
  if(!/^[a-zA-Z0-9_-]{43}$/.test(hash)){bar.hidden=true;p.textContent='Откройте полную ссылку, включая часть после #.';return}
  try{
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(hash.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
- const r=await fetch('./scene.bin?v=2');if(!r.ok)throw Error('fetch')
- const reader=r.body.getReader(),chunks=[];let total=0;bar.max=Number(r.headers.get('Content-Length'))||22515322
+ const r=await fetch('./scene.bin?v=3');if(!r.ok)throw Error('fetch')
+ const reader=r.body.getReader(),chunks=[];let total=0;bar.max=Number(r.headers.get('Content-Length'))||22515476
  while(true){let {done,value}=await reader.read();if(done)break;chunks.push(value);total+=value.length;bar.value=total;p.textContent='Загружаем квартиру… '+Math.round(total/bar.max*100)+' %'}
  p.textContent='Готовим комнаты…'
  const bytes=new Uint8Array(await new Blob(chunks).arrayBuffer())
@@ -18,4 +18,5 @@
  }catch(e){bar.hidden=true;p.textContent='Не удалось открыть квартиру. Проверьте ссылку и подключение, затем обновите страницу в современном браузере.'}
 })()
 </script></html>
+
 
